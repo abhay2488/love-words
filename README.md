@@ -1,52 +1,31 @@
-# Language of Love (Image Converter)
+# Love Words
 
-Turn any image into a 3D piece made entirely out of sentences saying "I love you" in 117 languages.
+Love Words opens with a rose. Zoom in on a petal and you can read the words that make it up.
 
-There is no hidden image plane or mesh behind the text. The app reads brightness, edges, and contours from the image you provide, then places thousands of bent 3D sentence quads above a dark reflective floor.
+Drop in your own photo and the app recreates it in 3D using “I love you” in [117 languages](src/utils/languageData.json). Your photo stays in your browser.
 
-## Run
+## Run it locally
+
+You’ll need [Node.js](https://nodejs.org/) and Git.
 
 ```bash
-npm start      # install packages and open the app
-npm run dev    # start the Vite dev server
-npm run build  # build to dist/
+git clone https://github.com/abhay2488/love-words.git
+cd love-words
+npm start
 ```
 
-## Using it
+`npm start` installs the dependencies and opens the app in your browser. Next time, you can use `npm run dev`.
 
-1. Drop an image anywhere on the page, click **Upload Image**, or paste (`Ctrl+V`) from your clipboard. You can also try the built-in samples (Rose, Heart, Portrait).
-2. Pick a layout mode in the right panel:
-   - **Contour Flow** follows edges and curves in your image.
-   - **Portrait Bands** draws horizontal text rows weighted by brightness.
-   - **3D Depth Relief** builds a spiral and layered elevation contours.
-3. Adjust color palette, 3D relief depth, sentence density, scale, and background cutout as needed.
-4. Drag to orbit and scroll to zoom once the intro animation finishes. Press **R** to replay or **H** to hide the UI.
-5. Use **Save PNG** for a screenshot or **Export HTML** to download a standalone interactive copy of your piece.
+## Try it with a photo
 
-## Project structure
+Drag a photo onto the page, paste it from your clipboard, or click **Upload Image**.
 
-```text
-src/
-  App.jsx                         app state, image loading, font/atlas setup
-  components/
-    Experience.jsx                scene setup, lights, bloom, timeline
-    TypographyArtwork.jsx         instanced sentence geometry and shaders
-    StudioOverlay.jsx             right-side glass control panel and drop overlay
-    ReflectiveFloor.jsx           mirror floor and contact shadow
-    ParticleSystem.jsx            floating background dust motes
-    CameraController.jsx          intro camera path and OrbitControls
-  animations/growthTimeline.js    GSAP reveal and camera timing
-  shaders/wordShaders.js          GLSL shaders for arrival, 3D relief, and colors
-  utils/
-    imageAnalyzer.js              Sobel edges, contour tangents, relief depth map
-    imageSculpture.js             sentence placement for all three layout modes
-    sampleImages.js               starter procedural images
-    exportHtml.js                 builds downloadable standalone WebGL2 HTML
-    languageData.json             117 translations
-    textAtlas.js / fonts.js       renders shaped scripts into a texture atlas
-tools/build_fonts.py              re-subsets Noto/Cormorant fonts from languageData.json
-```
+- **Contour Flow** wraps the words around outlines and curves.
+- **Portrait Bands** uses rows of text to shade a face.
+- **3D Depth Relief** stacks the words in layers you can see from the side.
 
-## Why a texture atlas instead of troika-three-text
+Once the animation finishes, drag to rotate and scroll to zoom. Press `R` to replay or `H` to show or hide the controls.
 
-Troika does not run full OpenType shaping for several Indic and Southeast Asian scripts (such as Hindi, Bengali, Tamil, Telugu, Khmer, and Burmese). Rendering each phrase once through the browser canvas into a texture atlas keeps every script shaped properly while drawing the whole scene in two instanced passes.
+## Share it
+
+**Save PNG** captures the current view. To share the interactive version, choose **Export HTML** and send the file. It works offline in any browser with WebGL 2 enabled.
